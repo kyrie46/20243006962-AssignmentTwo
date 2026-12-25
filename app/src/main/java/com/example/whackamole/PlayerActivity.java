@@ -43,6 +43,9 @@ public class PlayerActivity extends AppCompatActivity {
 
         int avatarResId = getSelectedAvatar();
         Player player = new Player(playerName, avatarResId, finalScore);
+
+        // Load existing records first so a fresh process does not overwrite them.
+        Leaderboard.getInstance().load(this);
         Leaderboard.getInstance().updateLeaderboard(player);
         Leaderboard.getInstance().save(this);
 
