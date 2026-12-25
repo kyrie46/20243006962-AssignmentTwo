@@ -51,8 +51,9 @@ public class GameLogic {
         this.gameCallback = gameCallback;
 
         for (int i = 0; i < holeImageViews.length; i++) {
-            moles.add(new Mole(i, holeImageViews[i]));
-            holeImageViews[i].setOnClickListener(v -> whackMole(i));
+            final int holeIndex = i;
+            moles.add(new Mole(holeIndex, holeImageViews[holeIndex]));
+            holeImageViews[holeIndex].setOnClickListener(v -> whackMole(holeIndex));
         }
     }
 
